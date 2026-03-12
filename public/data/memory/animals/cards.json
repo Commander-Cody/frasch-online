@@ -1,0 +1,14 @@
+[
+  { "image": "cat.svg", "text": "Cat" },
+  { "image": "dog.svg", "text": "Dog" },
+  { "image": "bird.svg", "text": "Bird" },
+  { "image": "fish.svg", "text": "Fish" },
+  { "image": "horse.svg", "text": "Horse" },
+  { "image": "cow.svg", "text": "Cow" },
+  { "image": "pig.svg", "text": "Pig" },
+  { "image": "sheep.svg", "text": "Sheep" },
+  { "image": "chicken.svg", "text": "Chicken" },
+  { "image": "duck.svg", "text": "Duck" },
+  { "image": "rabbit.svg", "text": "Rabbit" },
+  { "image": "mouse.svg", "text": "Mouse" }
+]

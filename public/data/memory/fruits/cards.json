@@ -1,0 +1,10 @@
+[
+  { "image": "apple.svg", "text": "Apple" },
+  { "image": "banana.svg", "text": "Banana" },
+  { "image": "orange.svg", "text": "Orange" },
+  { "image": "grape.svg", "text": "Grape" },
+  { "image": "strawberry.svg", "text": "Strawberry" },
+  { "image": "cherry.svg", "text": "Cherry" },
+  { "image": "watermelon.svg", "text": "Watermelon" },
+  { "image": "lemon.svg", "text": "Lemon" }
+]

@@ -1,0 +1,18 @@
+{
+  "site.title": "[FRS] Web Games",
+  "home.welcome": "[FRS] Welcome to Web Games",
+  "home.selectGame": "[FRS] Select a game to play",
+  "nav.home": "[FRS] Home",
+  "games.memory.title": "[FRS] Memory",
+  "games.memory.description": "[FRS] Match pairs of cards",
+  "games.memory.selectSet": "[FRS] Choose a card set",
+  "games.memory.selectSize": "[FRS] Choose grid size",
+  "games.memory.start": "[FRS] Start Game",
+  "games.memory.moves": "[FRS] Moves",
+  "games.memory.time": "[FRS] Time",
+  "games.memory.completed": "[FRS] Congratulations!",
+  "games.memory.playAgain": "[FRS] Play Again",
+  "games.memory.backToSets": "[FRS] Back to card sets",
+  "common.loading": "[FRS] Loading...",
+  "common.back": "[FRS] Back"
+}

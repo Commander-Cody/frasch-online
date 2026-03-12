@@ -1,0 +1,14 @@
+[
+  {
+    "id": "animals",
+    "name": "Animals",
+    "pairs": 12,
+    "previewImage": "/data/memory/animals/preview.svg"
+  },
+  {
+    "id": "fruits",
+    "name": "Fruits",
+    "pairs": 8,
+    "previewImage": "/data/memory/fruits/preview.svg"
+  }
+]

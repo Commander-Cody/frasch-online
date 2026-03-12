@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150">
+  <rect fill="#e0e7ff" width="200" height="150"/>
+  <text x="100" y="75" text-anchor="middle" dy=".3em" fill="#4f46e5" font-family="system-ui" font-size="16">Animals</text>
+</svg>
