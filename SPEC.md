@@ -39,25 +39,17 @@
 ### Each card set folder contains
 ```
 data/
-  card-set-name/
-    cards.yaml       # pairs of image filename + text
-    preview.png      # thumbnail for set selection
-    image1.png       # individual image files
-    image2.jpg
-    ...
-```
-
-### cards.yaml format
-```yaml
-pairs:
-  - image: image1.png
-    text: "Example text"
-  - image: image2.png
-    text: "Another text"
+  memory/
+    card-set-name/
+      cards.json       # pairs of image filename + text
+      preview.png      # thumbnail for set selection
+      image1.png       # individual image files
+      image2.jpg
+      ...
 ```
 
 ### Adding new card sets
-- Drop new folder into `data/`
+- Drop new folder into `data/memory/`
 - No code changes required
 
 ## Future Games
