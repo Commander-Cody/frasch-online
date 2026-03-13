@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next'
 
 const languages = [
+  { code: 'frr', name: 'Frasch', flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿' },
   { code: 'en', name: 'English', flag: '🇬🇧' },
   { code: 'de', name: 'Deutsch', flag: '🇩🇪' },
-  { code: 'frr', name: 'Frasch', flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿' },
 ]
 
 export default function LanguageSwitcher() {

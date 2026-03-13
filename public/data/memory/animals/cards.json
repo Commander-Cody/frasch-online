@@ -1,14 +1,14 @@
 [
-  { "image": "cat.svg", "text": "Cat" },
-  { "image": "dog.svg", "text": "Dog" },
-  { "image": "bird.svg", "text": "Bird" },
-  { "image": "fish.svg", "text": "Fish" },
-  { "image": "horse.svg", "text": "Horse" },
-  { "image": "cow.svg", "text": "Cow" },
-  { "image": "pig.svg", "text": "Pig" },
-  { "image": "sheep.svg", "text": "Sheep" },
-  { "image": "chicken.svg", "text": "Chicken" },
-  { "image": "duck.svg", "text": "Duck" },
-  { "image": "rabbit.svg", "text": "Rabbit" },
-  { "image": "mouse.svg", "text": "Mouse" }
+  { "image": "cat.svg", "text": "Kåt" },
+  { "image": "dog.svg", "text": "Hün" },
+  { "image": "bird.svg", "text": "Föögel" },
+  { "image": "fish.svg", "text": "Fasch" },
+  { "image": "horse.svg", "text": "Haingst" },
+  { "image": "cow.svg", "text": "Kü" },
+  { "image": "pig.svg", "text": "Swin" },
+  { "image": "sheep.svg", "text": "Schäip" },
+  { "image": "chicken.svg", "text": "Hån" },
+  { "image": "duck.svg", "text": "Ånert" },
+  { "image": "rabbit.svg", "text": "Kaniinken" },
+  { "image": "mouse.svg", "text": "Müs" }
 ]

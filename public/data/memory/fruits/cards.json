@@ -1,10 +1,10 @@
 [
-  { "image": "apple.svg", "text": "Apple" },
-  { "image": "banana.svg", "text": "Banana" },
-  { "image": "orange.svg", "text": "Orange" },
-  { "image": "grape.svg", "text": "Grape" },
-  { "image": "strawberry.svg", "text": "Strawberry" },
-  { "image": "cherry.svg", "text": "Cherry" },
-  { "image": "watermelon.svg", "text": "Watermelon" },
-  { "image": "lemon.svg", "text": "Lemon" }
+  { "image": "apple.svg", "text": "Ååpel" },
+  { "image": "banana.svg", "text": "Banåån" },
+  { "image": "orange.svg", "text": "Ååpelsiin" },
+  { "image": "grape.svg", "text": "Windruuwe" },
+  { "image": "strawberry.svg", "text": "Jardbai" },
+  { "image": "cherry.svg", "text": "Kasebai" },
+  { "image": "watermelon.svg", "text": "Wåådermeloon" },
+  { "image": "lemon.svg", "text": "Sitroon" }
 ]

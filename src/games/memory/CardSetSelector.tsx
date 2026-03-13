@@ -57,21 +57,21 @@ export default function CardSetSelector({
             <div className="aspect-video bg-gray-100 rounded-md mb-3 overflow-hidden flex items-center justify-center">
               <img
                 src={set.previewImage}
-                alt={set.name}
+                alt={t(`games.memory.sets.${set.id}.name`)}
                 className="w-full h-full object-cover"
                 onError={(e) => {
                   (e.target as HTMLImageElement).style.display = 'none'
                 }}
               />
             </div>
-            <h3 className="text-lg font-medium text-gray-800">{set.name}</h3>
-            <p className="text-sm text-gray-500">{set.pairs.length} pairs</p>
+            <h3 className="text-lg font-medium text-gray-800">{t(`games.memory.sets.${set.id}.name`)}</h3>
+            <p className="text-sm text-gray-500">{set.pairs.length} {t('games.memory.pairs')}</p>
           </button>
         ))}
       </div>
 
       {cardSets.length === 0 && (
-        <p className="text-gray-500 text-center py-8">No card sets available</p>
+        <p className="text-gray-500 text-center py-8">{t('games.memory.noSetsAvailable')}</p>
       )}
     </div>
   )

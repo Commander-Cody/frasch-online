@@ -11,10 +11,10 @@ i18n.use(initReactI18next).init({
     de: { translation: de },
     frr: { translation: frr },
   },
-  lng: 'en',
+  lng: 'frr',
   fallbackLng: 'en',
   interpolation: {
-    escapeValue: false,
+    escapeValue: true,
   },
 })
 

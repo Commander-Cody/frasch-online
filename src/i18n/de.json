@@ -1,18 +1,32 @@
 {
-  "site.title": "Web Spiele",
-  "home.welcome": "Willkommen bei Web Spielen",
+  "site.title": "Frasch Game Hub",
+  "home.welcome": "Willkommen beim Frasch Game Hub",
   "home.selectGame": "Wähle ein Spiel aus",
   "nav.home": "Startseite",
-  "games.memory.title": "Memory",
-  "games.memory.description": "Finde passende Kartenpaare",
-  "games.memory.selectSet": "Wähle ein Karten-Set",
-  "games.memory.selectSize": "Wähle die Spielfeldgröße",
-  "games.memory.start": "Spiel starten",
-  "games.memory.moves": "Züge",
-  "games.memory.time": "Zeit",
-  "games.memory.completed": "Herzlichen Glückwunsch!",
-  "games.memory.playAgain": "Nochmal spielen",
-  "games.memory.backToSets": "Zurück zur Auswahl",
   "common.loading": "Laden...",
-  "common.back": "Zurück"
+  "common.back": "Zurück",
+  "games": {
+    "memory": {
+      "title": "Memory",
+      "description": "Finde passende Kartenpaare",
+      "selectSet": "Wähle ein Karten-Set",
+      "selectSize": "Wähle die Spielfeldgröße",
+      "noSetsAvailable": "Keine Karten-Sets verfügbar",
+      "pairs": "Paare",
+      "start": "Spiel starten",
+      "moves": "Züge",
+      "time": "Zeit",
+      "completed": "Herzlichen Glückwunsch!",
+      "playAgain": "Nochmal spielen",
+      "backToSets": "Zurück zur Auswahl",
+      "sets": {
+        "animals": {
+          "name": "Tiere"
+        },
+        "fruits": {
+          "name": "Früchte"
+        }
+      }
+    }
+  }
 }

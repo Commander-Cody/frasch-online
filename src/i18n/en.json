@@ -1,18 +1,32 @@
 {
-  "site.title": "Web Games",
-  "home.welcome": "Welcome to Web Games",
+  "site.title": "Frasch Game Hub",
+  "home.welcome": "Welcome to the Frasch Game Hub",
   "home.selectGame": "Select a game to play",
   "nav.home": "Home",
-  "games.memory.title": "Memory",
-  "games.memory.description": "Match pairs of cards",
-  "games.memory.selectSet": "Choose a card set",
-  "games.memory.selectSize": "Choose grid size",
-  "games.memory.start": "Start Game",
-  "games.memory.moves": "Moves",
-  "games.memory.time": "Time",
-  "games.memory.completed": "Congratulations!",
-  "games.memory.playAgain": "Play Again",
-  "games.memory.backToSets": "Back to card sets",
   "common.loading": "Loading...",
-  "common.back": "Back"
+  "common.back": "Back",
+  "games": {
+    "memory": {
+      "title": "Memory",
+      "description": "Match pairs of cards",
+      "selectSet": "Choose a card set",
+      "selectSize": "Choose grid size",
+      "noSetsAvailable": "No card sets available",
+      "pairs": "pairs",
+      "start": "Start Game",
+      "moves": "Moves",
+      "time": "Time",
+      "completed": "Congratulations!",
+      "playAgain": "Play Again",
+      "backToSets": "Back to card sets",
+      "sets": {
+        "animals": {
+          "name": "Animals"
+        },
+        "fruits": {
+          "name": "Fruits"
+        }
+      }
+    }
+  }
 }
