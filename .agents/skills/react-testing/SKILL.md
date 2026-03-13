@@ -18,6 +18,7 @@ This skill focuses on React-specific testing patterns. For general DOM testing p
 - ❌ Don't test component state
 - ❌ Don't test component methods
 - ❌ Don't use shallow rendering
+- ❌ Don't test constants
 
 **Modern RTL handles cleanup automatically:**
 
