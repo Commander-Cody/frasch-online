@@ -5,7 +5,6 @@ export interface CardPair {
 
 export interface CardSet {
   id: string
-  name: string
   pairs: CardPair[]
   previewImage: string
 }

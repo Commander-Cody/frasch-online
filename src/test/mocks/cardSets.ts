@@ -24,13 +24,11 @@ export const mockPairs: CardPair[] = [
 export const mockCardSets: CardSet[] = [
   {
     id: 'fruits',
-    name: 'Fruits',
     pairs: mockPairs.slice(0, 8),
     previewImage: '/data/memory/fruits/preview.png',
   },
   {
     id: 'animals',
-    name: 'Animals',
     pairs: mockPairs.slice(0, 12),
     previewImage: '/data/memory/animals/preview.png',
   },

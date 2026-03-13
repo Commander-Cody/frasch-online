@@ -39,7 +39,6 @@ export async function loadCardSet(setId: string): Promise<CardSet | null> {
     const pairs = await response.json()
     return {
       id: setId,
-      name: setId,
       pairs,
       previewImage: `/data/memory/${setId}/preview.png`,
     }

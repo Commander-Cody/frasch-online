@@ -1,14 +1,12 @@
 [
   {
     "id": "animals",
-    "name": "Animals",
     "pairs": 12,
-    "previewImage": "/data/memory/animals/preview.svg"
+    "previewImage": "/data/memory/animals/cat.svg"
   },
   {
     "id": "fruits",
-    "name": "Fruits",
     "pairs": 8,
-    "previewImage": "/data/memory/fruits/preview.svg"
+    "previewImage": "/data/memory/fruits/apple.svg"
   }
 ]
