@@ -9,8 +9,8 @@ interface GameBoardProps {
 
 const gridCols: Record<GridSize, string> = {
   '4x4': 'grid-cols-4',
-  '4x6': 'grid-cols-4 sm:grid-cols-6',
-  '6x6': 'grid-cols-4 sm:grid-cols-6',
+  '4x6': 'grid-cols-6',
+  '6x6': 'grid-cols-6',
 }
 
 export default function GameBoard({
@@ -19,7 +19,7 @@ export default function GameBoard({
   onCardClick,
 }: GameBoardProps) {
   return (
-    <div className={`grid ${gridCols[gridSize]} gap-2 sm:gap-3`}>
+    <div className={`grid ${gridCols[gridSize]} gap-1 sm:gap-2`}>
       {cards.map((card) => (
         <Card key={card.id} card={card} onClick={() => onCardClick(card.id)} />
       ))}

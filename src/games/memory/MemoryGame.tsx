@@ -149,15 +149,15 @@ export default function MemoryGame() {
   }
 
   return (
-    <div>
-      <div className="flex justify-between items-center mb-6">
+    <div className="max-w-2xl mx-auto">
+      <div className="flex justify-between items-center mb-4">
         <button
           onClick={handleBackToSelect}
           className="text-blue-600 hover:text-blue-800"
         >
           ← {t('common.back')}
         </button>
-        <div className="flex gap-6">
+        <div className="flex gap-4 text-sm sm:text-base">
           <span className="text-gray-700">
             {t('games.memory.moves')}: {moves}
           </span>

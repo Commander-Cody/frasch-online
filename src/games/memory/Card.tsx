@@ -21,7 +21,7 @@ export default function Card({ card, onClick }: CardProps) {
       }`}
     >
       {isRevealed ? (
-        <div className="w-full h-full flex items-center justify-center p-2">
+        <div className="w-full h-full flex items-center justify-center p-1 sm:p-2">
           {card.type === 'image' ? (
             <img
               src={card.content}
@@ -29,14 +29,14 @@ export default function Card({ card, onClick }: CardProps) {
               className="max-w-full max-h-full object-contain"
             />
           ) : (
-            <span className="text-sm sm:text-base font-medium text-center text-gray-800">
+            <span className="text-base sm:text-lg md:text-xl font-medium text-center text-gray-800">
               {card.content}
             </span>
           )}
         </div>
       ) : (
         <div className="w-full h-full flex items-center justify-center">
-          <span className="text-white text-2xl">?</span>
+          <span className="text-white text-xl sm:text-2xl md:text-3xl">?</span>
         </div>
       )}
     </button>

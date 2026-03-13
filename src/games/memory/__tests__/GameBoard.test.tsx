@@ -45,26 +45,24 @@ describe('GameBoard', () => {
       expect(grid).toHaveClass('grid-cols-4')
     })
 
-    it('applies correct classes for 4x6', () => {
+    it('applies grid-cols-6 for 4x6', () => {
       const cards = createCards(24)
       const { container } = render(
         <GameBoard cards={cards} gridSize="4x6" onCardClick={() => {}} />
       )
 
       const grid = container.querySelector('.grid')
-      expect(grid).toHaveClass('grid-cols-4')
-      expect(grid).toHaveClass('sm:grid-cols-6')
+      expect(grid).toHaveClass('grid-cols-6')
     })
 
-    it('applies correct classes for 6x6', () => {
+    it('applies grid-cols-6 for 6x6', () => {
       const cards = createCards(36)
       const { container } = render(
         <GameBoard cards={cards} gridSize="6x6" onCardClick={() => {}} />
       )
 
       const grid = container.querySelector('.grid')
-      expect(grid).toHaveClass('grid-cols-4')
-      expect(grid).toHaveClass('sm:grid-cols-6')
+      expect(grid).toHaveClass('grid-cols-6')
     })
   })
 })
