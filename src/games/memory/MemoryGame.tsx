@@ -1,10 +1,11 @@
-import { useState, useEffect, useCallback, useRef } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useCardSets, loadCardSet } from './useCardSets'
 import { CardSet, GameCard, GridSize, GRID_SIZES } from './types'
 import CardSetSelector from './CardSetSelector'
 import GameBoard from './GameBoard'
 import CompletionModal from './CompletionModal'
+import { useTimer } from '../../hooks/useTimer'
 
 type GameState = 'select' | 'playing' | 'completed'
 
@@ -17,10 +18,7 @@ export default function MemoryGame() {
   const [cards, setCards] = useState<GameCard[]>([])
   const [flippedCards, setFlippedCards] = useState<string[]>([])
   const [moves, setMoves] = useState(0)
-  const [startTime, setStartTime] = useState<number | null>(null)
-  const [endTime, setEndTime] = useState<number | null>(null)
-  const [currentTime, setCurrentTime] = useState<number>(0)
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const timer = useTimer()
 
   const currentGridSize = GRID_SIZES.find((s) => s.value === selectedSize)
 
@@ -59,10 +57,10 @@ export default function MemoryGame() {
     setCards(gameCards.sort(() => Math.random() - 0.5))
     setFlippedCards([])
     setMoves(0)
-    setStartTime(Date.now())
-    setEndTime(null)
+    timer.reset()
+    timer.start()
     setGameState('playing')
-  }, [])
+  }, [timer])
 
   const handleCardClick = (cardId: string) => {
     if (flippedCards.length >= 2) return
@@ -110,23 +108,10 @@ export default function MemoryGame() {
 
   useEffect(() => {
     if (cards.length > 0 && cards.every((c) => c.isMatched)) {
-      setEndTime(Date.now())
+      timer.stop()
       setGameState('completed')
     }
-  }, [cards])
-
-  useEffect(() => {
-    if (gameState === 'playing' && startTime) {
-      timerRef.current = setInterval(() => {
-        setCurrentTime(Date.now())
-      }, 100)
-    }
-    return () => {
-      if (timerRef.current) {
-        clearInterval(timerRef.current)
-      }
-    }
-  }, [gameState, startTime])
+  }, [cards, timer])
 
   const handlePlayAgain = () => {
     if (selectedSet) {
@@ -176,13 +161,9 @@ export default function MemoryGame() {
           <span className="text-gray-700">
             {t('games.memory.moves')}: {moves}
           </span>
-          {startTime && (
+          {(gameState === 'playing' || gameState === 'completed') && (
             <span className="text-gray-700">
-              {t('games.memory.time')}:{' '}
-              {endTime
-                ? Math.floor((endTime - startTime) / 1000)
-                : Math.floor((currentTime - startTime) / 1000)}
-              s
+              {t('games.memory.time')}: {timer.time}s
             </span>
           )}
         </div>
@@ -197,7 +178,7 @@ export default function MemoryGame() {
       {gameState === 'completed' && (
         <CompletionModal
           moves={moves}
-          time={endTime && startTime ? Math.floor((endTime - startTime) / 1000) : 0}
+          time={timer.time}
           onPlayAgain={handlePlayAgain}
           onBack={handleBackToSelect}
         />
