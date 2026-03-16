@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi, afterEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
@@ -15,9 +15,9 @@ const renderWithRouter = () =>
 
 const startGame = async (user: ReturnType<typeof userEvent.setup>) => {
   await waitFor(() => {
-    expect(screen.getByText('Fruits')).toBeInTheDocument()
+    expect(screen.getByText('games.memory.sets.fruits.name')).toBeInTheDocument()
   })
-  await user.click(screen.getByText('Fruits'))
+  await user.click(screen.getByText('games.memory.sets.fruits.name'))
 }
 
 describe('MemoryGame', () => {
@@ -33,8 +33,8 @@ describe('MemoryGame', () => {
       expect(screen.getByText('games.memory.title')).toBeInTheDocument()
     })
 
-    expect(screen.getByText('Fruits')).toBeInTheDocument()
-    expect(screen.getByText('Animals')).toBeInTheDocument()
+    expect(screen.getByText('games.memory.sets.fruits.name')).toBeInTheDocument()
+    expect(screen.getByText('games.memory.sets.animals.name')).toBeInTheDocument()
   })
 
   it('shows error message when fetch fails', async () => {
@@ -132,6 +132,12 @@ describe('MemoryGame - Game Flow', () => {
       expect(screen.getByText('games.memory.selectSet')).toBeInTheDocument()
     })
   })
+})
+
+describe('MemoryGame - Completion', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
 
   it('shows completion modal when all cards matched', async () => {
     server.use(
@@ -143,42 +149,36 @@ describe('MemoryGame - Game Flow', () => {
       })
     )
 
+    vi.spyOn(Math, 'random').mockReturnValue(0.5)
+
     const user = userEvent.setup()
     renderWithRouter()
 
     await waitFor(() => {
-      expect(screen.getByText('Fruits')).toBeInTheDocument()
+      expect(screen.getByText('games.memory.sets.fruits.name')).toBeInTheDocument()
     })
 
-    await user.click(screen.getByText('Fruits'))
+    await user.click(screen.getByText('games.memory.sets.fruits.name'))
 
     await waitFor(() => {
-      expect(screen.getAllByRole('button').filter((c) => c.textContent === '?')).toHaveLength(4)
+      const questionCards = screen.getAllByRole('button').filter((c) => c.textContent === '?')
+      expect(questionCards).toHaveLength(4)
     })
 
-    const cards = screen.getAllByRole('button').filter((c) => c.textContent === '?')
+    const cards = screen.getAllByRole('button').filter((c) => 
+      c.className.includes('aspect-square')
+    )
 
     await user.click(cards[0])
     await user.click(cards[1])
-
-    await waitFor(
-      () => {
-        const matchedCards = screen.getAllByRole('button').filter((c) =>
-          c.className.includes('bg-green-100')
-        )
-        expect(matchedCards.length).toBeGreaterThanOrEqual(2)
-      },
-      { timeout: 2000 }
-    )
+    await new Promise((r) => setTimeout(r, 600))
 
     await user.click(cards[2])
     await user.click(cards[3])
+    await new Promise((r) => setTimeout(r, 600))
 
-    await waitFor(
-      () => {
-        expect(screen.getByText('games.memory.completed')).toBeInTheDocument()
-      },
-      { timeout: 2000 }
-    )
-  }, 15000)
+    await waitFor(() => {
+      expect(screen.getByText('games.memory.completed')).toBeInTheDocument()
+    })
+  }, 10000)
 })

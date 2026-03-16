@@ -16,15 +16,15 @@ describe('CardSetSelector', () => {
   it('renders all card sets', () => {
     render(<CardSetSelector {...defaultProps} />)
 
-    expect(screen.getByText('Fruits')).toBeInTheDocument()
-    expect(screen.getByText('Animals')).toBeInTheDocument()
+    expect(screen.getByText('games.memory.sets.fruits.name')).toBeInTheDocument()
+    expect(screen.getByText('games.memory.sets.animals.name')).toBeInTheDocument()
   })
 
   it('shows pair count for each card set', () => {
     render(<CardSetSelector {...defaultProps} />)
 
-    expect(screen.getByText('8 pairs')).toBeInTheDocument()
-    expect(screen.getByText('12 pairs')).toBeInTheDocument()
+    expect(screen.getByText((content) => content.includes('8') && content.includes('games.memory.pairs'))).toBeInTheDocument()
+    expect(screen.getByText((content) => content.includes('12') && content.includes('games.memory.pairs'))).toBeInTheDocument()
   })
 
   it('renders all grid size buttons', () => {
@@ -66,7 +66,7 @@ describe('CardSetSelector', () => {
     const onStart = vi.fn()
 
     render(<CardSetSelector {...defaultProps} onStart={onStart} />)
-    await user.click(screen.getByText('Fruits'))
+    await user.click(screen.getByText('games.memory.sets.fruits.name'))
 
     expect(onStart).toHaveBeenCalledWith('fruits', '4x4')
   })
@@ -76,7 +76,7 @@ describe('CardSetSelector', () => {
     const onStart = vi.fn()
 
     render(<CardSetSelector {...defaultProps} selectedSize="6x6" onStart={onStart} />)
-    await user.click(screen.getByText('Animals'))
+    await user.click(screen.getByText('games.memory.sets.animals.name'))
 
     expect(onStart).toHaveBeenCalledWith('animals', '6x6')
   })
@@ -84,7 +84,7 @@ describe('CardSetSelector', () => {
   it('shows no card sets message when empty', () => {
     render(<CardSetSelector {...defaultProps} cardSets={[]} />)
 
-    expect(screen.getByText('No card sets available')).toBeInTheDocument()
+    expect(screen.getByText('games.memory.noSetsAvailable')).toBeInTheDocument()
   })
 
   it('renders preview images for card sets', () => {
