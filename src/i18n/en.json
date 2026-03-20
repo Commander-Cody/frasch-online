@@ -19,6 +19,9 @@
       "completed": "Congratulations!",
       "playAgain": "Play Again",
       "backToSets": "Back to card sets",
+      "cardHidden": "Hidden card",
+      "cardFlipped": "Card: {{content}}",
+      "cardMatched": "Matched: {{content}}",
       "sets": {
         "animals": {
           "name": "Animals"

@@ -39,7 +39,7 @@ describe('CardSetSelector', () => {
     render(<CardSetSelector {...defaultProps} />)
 
     const selectedButton = screen.getByRole('button', { name: '4×4' })
-    expect(selectedButton).toHaveClass('bg-blue-600')
+    expect(selectedButton).toHaveClass('bg-gradient-primary')
     expect(selectedButton).toHaveClass('text-white')
   })
 
@@ -47,7 +47,7 @@ describe('CardSetSelector', () => {
     render(<CardSetSelector {...defaultProps} />)
 
     const unselectedButton = screen.getByRole('button', { name: '4×6' })
-    expect(unselectedButton).not.toHaveClass('bg-blue-600')
+    expect(unselectedButton).not.toHaveClass('bg-gradient-primary')
     expect(unselectedButton).toHaveClass('bg-white')
   })
 

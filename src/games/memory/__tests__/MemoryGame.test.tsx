@@ -110,10 +110,10 @@ describe('MemoryGame - Game Flow', () => {
     await user.click(cards[1])
 
     await waitFor(() => {
-      const movesText = screen.getByText((content) => 
-        content.includes('games.memory.moves') && content.includes(':')
-      )
-      expect(movesText.textContent).toMatch(/games\.memory\.moves:\s*1/)
+      const movesLabel = screen.getByText('games.memory.moves')
+      const movesContainer = movesLabel.closest('div')
+      const movesValue = movesContainer?.querySelector('p')
+      expect(movesValue?.textContent).toBe('1')
     })
   })
 

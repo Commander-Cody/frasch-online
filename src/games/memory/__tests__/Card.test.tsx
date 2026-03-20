@@ -62,16 +62,16 @@ describe('Card', () => {
     render(<Card card={card} onClick={() => {}} />)
 
     const button = screen.getByRole('button')
-    expect(button).toHaveClass('bg-green-100')
+    expect(button).toHaveClass('bg-gradient-success')
     expect(button).toHaveClass('border-green-400')
   })
 
-  it('has blue styling when face down', () => {
+  it('has blue gradient styling when face down', () => {
     const card = createCard()
     render(<Card card={card} onClick={() => {}} />)
 
     const button = screen.getByRole('button')
-    expect(button).toHaveClass('bg-blue-500')
+    expect(button).toHaveClass('bg-gradient-primary')
   })
 
   it('has white styling when flipped but not matched', () => {

@@ -1,4 +1,5 @@
 import { ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import LanguageSwitcher from './LanguageSwitcher'
 
 interface LayoutProps {
@@ -7,16 +8,20 @@ interface LayoutProps {
 
 export default function Layout({ children }: LayoutProps) {
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-white shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-          <a href="/" className="text-xl font-bold text-gray-800">
+    <div className="min-h-screen bg-gradient-page">
+      <header className="bg-white/80 backdrop-blur-sm border-b border-primary-100 sticky top-0 z-40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+          <Link 
+            to="/" 
+            className="text-xl font-bold text-gray-800 hover:text-primary-600 transition-colors focus-visible:rounded"
+          >
             Frasch Game Hub
-          </a>
+          </Link>
           <LanguageSwitcher />
         </div>
+        <div className="h-1 bg-gradient-primary" />
       </header>
-      <main className="max-w-7xl mx-auto px-4 py-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         {children}
       </main>
     </div>

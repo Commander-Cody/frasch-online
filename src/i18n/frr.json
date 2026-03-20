@@ -19,6 +19,9 @@
       "completed": "Hartliken Lukwansch!",
       "playAgain": "Spal nuch iinjsen",
       "backToSets": "Tubääg tut menüü",
+      "cardHidden": "Fersteken kåårt",
+      "cardFlipped": "Kåårt: {{content}}",
+      "cardMatched": "Fünjen: {{content}}",
       "sets": {
         "animals": {
           "name": "Diirte"

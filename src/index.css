@@ -1,3 +1,53 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-2.5 bg-gradient-primary text-white font-medium rounded-lg 
+           shadow-soft hover:bg-gradient-primary-dark 
+           focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2
+           transition-all duration-200;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-2.5 border-2 border-gray-300 text-gray-700 font-medium rounded-lg 
+           bg-white hover:border-primary-400 hover:text-primary-700 hover:bg-primary-50
+           focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2
+           transition-all duration-200;
+  }
+
+  .card-interactive {
+    @apply bg-white rounded-lg shadow-card hover:shadow-card-hover 
+           border border-gray-100 hover:border-primary-200
+           transition-all duration-200;
+  }
+}

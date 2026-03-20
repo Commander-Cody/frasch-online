@@ -19,6 +19,9 @@
       "completed": "Herzlichen Glückwunsch!",
       "playAgain": "Nochmal spielen",
       "backToSets": "Zurück zur Auswahl",
+      "cardHidden": "Verdeckte Karte",
+      "cardFlipped": "Karte: {{content}}",
+      "cardMatched": "Gefunden: {{content}}",
       "sets": {
         "animals": {
           "name": "Tiere"

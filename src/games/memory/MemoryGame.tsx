@@ -130,11 +130,25 @@ export default function MemoryGame() {
   }
 
   if (loading) {
-    return <div className="text-center py-8">{t('common.loading')}</div>
+    return (
+      <div className="text-center py-12">
+        <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-primary-200 border-t-primary-600" />
+        <p className="mt-4 text-gray-600">{t('common.loading')}</p>
+      </div>
+    )
   }
 
   if (error) {
-    return <div className="text-center py-8 text-red-600">{error}</div>
+    return (
+      <div className="text-center py-12">
+        <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-red-100 text-red-600 mb-4">
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <p className="text-red-600 font-medium">{error}</p>
+      </div>
+    )
   }
 
   if (gameState === 'select') {
@@ -150,21 +164,24 @@ export default function MemoryGame() {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <div className="flex justify-between items-center mb-4">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6">
         <button
           onClick={handleBackToSelect}
-          className="text-blue-600 hover:text-blue-800"
+          className="flex items-center gap-1 text-primary-600 hover:text-primary-700 font-medium transition-colors
+                     focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 rounded px-1"
         >
-          ← {t('common.back')}
+          <span aria-hidden="true">←</span> {t('common.back')}
         </button>
-        <div className="flex gap-4 text-sm sm:text-base">
-          <span className="text-gray-700">
-            {t('games.memory.moves')}: {moves}
-          </span>
+        <div className="flex gap-4">
+          <div className="bg-white rounded-lg px-4 py-2 shadow-card border border-gray-100">
+            <span className="text-gray-500 text-sm">{t('games.memory.moves')}</span>
+            <p className="text-xl font-bold text-gray-800">{moves}</p>
+          </div>
           {(gameState === 'playing' || gameState === 'completed') && (
-            <span className="text-gray-700">
-              {t('games.memory.time')}: {timer.time}s
-            </span>
+            <div className="bg-white rounded-lg px-4 py-2 shadow-card border border-gray-100">
+              <span className="text-gray-500 text-sm">{t('games.memory.time')}</span>
+              <p className="text-xl font-bold text-gray-800">{timer.time}s</p>
+            </div>
           )}
         </div>
       </div>

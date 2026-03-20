@@ -18,7 +18,7 @@ export default function CardSetSelector({
 
   return (
     <div>
-      <h1 className="text-3xl font-bold text-gray-800 mb-6">
+      <h1 className="text-3xl sm:text-4xl font-bold text-gray-800 mb-6">
         {t('games.memory.title')}
       </h1>
 
@@ -26,16 +26,18 @@ export default function CardSetSelector({
         <h2 className="text-lg font-semibold text-gray-700 mb-3">
           {t('games.memory.selectSize')}
         </h2>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           {GRID_SIZES.map((size) => (
             <button
               key={size.value}
               onClick={() => onSizeChange(size.value)}
-              className={`px-4 py-2 rounded-md border ${
-                selectedSize === size.value
-                  ? 'bg-blue-600 text-white border-blue-600'
-                  : 'bg-white text-gray-700 border-gray-300 hover:border-blue-400'
-              }`}
+              aria-pressed={selectedSize === size.value}
+              className={`px-5 py-2.5 rounded-lg font-medium transition-all duration-200
+                focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2
+                ${selectedSize === size.value
+                  ? 'bg-gradient-primary text-white shadow-soft'
+                  : 'bg-white text-gray-700 border-2 border-gray-200 hover:border-primary-400 hover:text-primary-600'
+                }`}
             >
               {size.label}
             </button>
@@ -52,9 +54,9 @@ export default function CardSetSelector({
           <button
             key={set.id}
             onClick={() => onStart(set.id, selectedSize)}
-            className="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow p-4 text-left"
+            className="card-interactive p-4 text-left group text-inherit"
           >
-            <div className="aspect-video bg-gray-100 rounded-md mb-3 overflow-hidden flex items-center justify-center">
+            <div className="aspect-video bg-gradient-to-br from-gray-50 to-primary-50 rounded-lg mb-3 overflow-hidden flex items-center justify-center border border-gray-100">
               <img
                 src={set.previewImage}
                 alt={t(`games.memory.sets.${set.id}.name`)}
@@ -64,8 +66,12 @@ export default function CardSetSelector({
                 }}
               />
             </div>
-            <h3 className="text-lg font-medium text-gray-800">{t(`games.memory.sets.${set.id}.name`)}</h3>
-            <p className="text-sm text-gray-500">{set.pairs.length} {t('games.memory.pairs')}</p>
+            <h3 className="text-lg font-medium text-gray-800 group-hover:text-primary-600 transition-colors">
+              {t(`games.memory.sets.${set.id}.name`)}
+            </h3>
+            <p className="text-sm text-gray-500">
+              {set.pairs.length} {t('games.memory.pairs')}
+            </p>
           </button>
         ))}
       </div>
